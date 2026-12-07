@@ -68,8 +68,22 @@ router.post('/employees', uploadOne, async (req, res, next) => {
     res.status(201).json({ status: true, message: 'Employee created successfully.', employee });
   } catch (error) {
     removeUpload(pictureUrl(req.file));
-    if (error.name === 'ValidationError' || error.name === 'CastError') return res.status(400).json({ status: false, message: error.message });
-    next(error);
+    if (error.name === 'ValidationError') {
+  const firstError = Object.values(error.errors)[0];
+  return res.status(400).json({
+    status: false,
+    message: firstError?.message || 'Please check the employee details.'
+  });
+}
+
+if (error.name === 'CastError') {
+  return res.status(400).json({
+    status: false,
+    message: 'One or more fields have an invalid value.'
+  });
+}
+
+next(error);
   }
 });
 
@@ -97,8 +111,22 @@ router.put('/employees/:eid', validId, uploadOne, async (req, res, next) => {
     res.status(200).json({ status: true, message: 'Employee updated successfully.', employee });
   } catch (error) {
     removeUpload(pictureUrl(req.file));
-    if (error.name === 'ValidationError' || error.name === 'CastError') return res.status(400).json({ status: false, message: error.message });
-    next(error);
+    if (error.name === 'ValidationError') {
+  const firstError = Object.values(error.errors)[0];
+  return res.status(400).json({
+    status: false,
+    message: firstError?.message || 'Please check the employee details.'
+  });
+}
+
+if (error.name === 'CastError') {
+  return res.status(400).json({
+    status: false,
+    message: 'One or more fields have an invalid value.'
+  });
+}
+
+next(error);
   }
 });
 
