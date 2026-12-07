@@ -43,15 +43,6 @@ docker compose up --build
 
 Open the React app at `http://localhost:3000`, API health at `http://localhost:5000/health`, and Mongo Express at `http://localhost:8081`. Stop with `Ctrl+C`; use `docker compose down` to remove containers while preserving the database volume. To erase the database volume too, use `docker compose down -v`.
 
-## Run locally without Docker
-
-1. Start MongoDB locally and create a private `.env` in `backend/` based on `backend/.env.example`. Set `MONGODB_URI=mongodb://127.0.0.1:27017/comp3123_assignment2`, a long random `JWT_SECRET`, and `CORS_ORIGIN=http://localhost:5173`.
-2. In `backend/`, run `npm install` and `npm run dev`.
-3. Copy `frontend/.env.example` to `frontend/.env`. Keep `VITE_API_BASE_URL=http://localhost:5000/api/v1`.
-4. In `frontend/`, run `npm install` and `npm run dev`.
-5. Open the Vite URL printed in the terminal, usually `http://localhost:5173`.
-
-Environment variables are private runtime configuration. Do not commit `.env` files or real credentials. The frontend URL is a public browser configuration value, not a secret.
 
 ## Routes in the web app
 
